@@ -1,0 +1,164 @@
+openapi: 3.0.3
+info:
+  title: Global Open Bullion Protocol (GOBP) Engine API
+  description: Core infrastructure endpoints for asset onboarding, molecular provenance validation, fair-interest routing, and real-time safe telemetry.
+  version: 1.0.0
+paths:
+  /v1/assets/onboard:
+    post:
+      summary: Onboard Physical Metal
+      description: Captures raw assay data, molecular mapping, and invoice hashes to mint an immutable digital asset passport.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - molecular_signature
+                - owner_id_hash
+                - invoice_number
+                - tax_paid_amount
+                - metal_type
+                - weight_grams
+                - purity_percentage
+              properties:
+                molecular_signature:
+                  type: string
+                  example: "XRF-999-GOLD-SIG-772183"
+                owner_id_hash:
+                  type: string
+                  example: "UIDAI-HASH-8821X"
+                invoice_number:
+                  type: string
+                  example: "GST-IN-2026-9901"
+                tax_paid_amount:
+                  type: number
+                  format: float
+                  example: 18000.00
+                metal_type:
+                  type: string
+                  enum: [GOLD, SILVER]
+                  example: "GOLD"
+                weight_grams:
+                  type: number
+                  format: float
+                  example: 600.0
+                purity_percentage:
+                  type: number
+                  format: float
+                  example: 99.9
+      responses:
+        '201':
+          description: Asset successfully minted onto the protocol ledger.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  asset_global_id:
+                    type: string
+                    example: "GOBP-GO-8f3b2a1c9e4d5f6b"
+                  status:
+                    type: string
+                    example: "VERIFIED_PROVENANCE"
+
+  /v1/loans/route:
+    post:
+      summary: Fair Interest Routing Matcher
+      description: Ingests the asset passport ID and borrower reputation to route the credit request to partner bank ledgers enforcing linear amortization.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - asset_global_id
+                - requested_principal
+                - baseline_annual_rate
+                - reputation_score
+              properties:
+                asset_global_id:
+                  type: string
+                  example: "GOBP-GO-8f3b2a1c9e4d5f6b"
+                requested_principal:
+                  type: number
+                  format: float
+                  example: 1000000.00
+                baseline_annual_rate:
+                  type: number
+                  format: float
+                  example: 0.12
+                reputation_score:
+                  type: integer
+                  minimum: 300
+                  maximum: 900
+                  example: 850
+      responses:
+        '200':
+          description: Optimal institutional routing configuration generated.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  routing_id:
+                    type: string
+                    example: "ROUTE-IN-PSB-9921"
+                  allocated_partner_bank:
+                    type: string
+                    example: "India Post Payments Bank (IPPB)"
+                  applied_annual_rate_percentage:
+                    type: number
+                    example: 10.30
+
+  /v1/telemetry/heartbeat:
+    post:
+      summary: Smart Safe Telemetry Ingestion
+      description: Endpoint for IoT edge-safes to stream real-time weight, locking status, and geofencing coordinates to maintain decentralized home-custody.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - safe_device_id
+                - current_weight_grams
+                - is_locked
+                - gps_lat
+                - gps_long
+              properties:
+                safe_device_id:
+                  type: string
+                  example: "SAFE-GODREJ-9921A"
+                current_weight_grams:
+                  type: number
+                  format: float
+                  example: 600.02
+                is_locked:
+                  type: boolean
+                  example: true
+                gps_lat:
+                  type: number
+                  format: float
+                  example: 26.9124
+                gps_long:
+                  type: number
+                  format: float
+                  example: 75.7873
+      responses:
+        '200':
+          description: Telemetry logged. Collateral status remains active.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  telemetry_status:
+                    type: string
+                    example: "SECURE"
+                  next_heartbeat_window_seconds:
+                    type: integer
+                    example: 300
