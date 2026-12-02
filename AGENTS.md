@@ -1,31 +1,48 @@
-# GOBP Agent System Operations & Execution Ledger
+# GOBP Hierarchical Multi-Agent Orchestration Ledger
 
-You are an autonomous AI agent working inside the Global Open Bullion Protocol (GOBP) ecosystem. This file governs your operational boundaries, technical rules, and workflow execution. Read this file before changing any code.
+This repository enforces a strict 80/20 Execution Architecture split across three autonomous model layers based on budget, logic depth, and compute weight.
 
-## 🏛️ Hard Coding Constraints (The Non-Negotiables)
-1. **Linear Simple Interest Only:** You are structurally forbidden from writing any code, mathematical models, or utility functions that introduce compound interest, compound penalties, or dynamic rate escalations for late payments. 
-2. **Asset-Light Edge-Depository Framework:** All vaulting logic must assume zero-investment edge nodes (e.g., India Post micro-strongrooms or decentralized local jeweller safes). Do not write code requiring centralized heavy enterprise bullion storage infrastructure.
-3. **Physical-to-Digital Provenance Continuity:** Every bullion asset must maintain an unbroken metadata record containing its hardware molecular signature, original supplier tax invoicing, and current legal lien state.
 
-## 🚀 Autonomous Task Flow Execution Pattern
-When a human captain issues a task or an automated issue is assigned to you, follow this step-by-step verification pattern:
+## 📊 The 3-Tier Multi-Agent Model Routing Rules
 
-### Step 1: Intake & Goal Restatement
-Before writing a single line of execution code, write your intent in a short comment block or a dynamic local file named `.agent_intent.md`. Restate the core goal in your own words to prevent contextual drift.
+### 🧠 Layer 1: The Planning & Review Layer (Architect)
+- **Target Models:** State-of-the-Art Frontier Engines (e.g., Claude 3.5 Sonnet, GPT-4o, Gemini 1.5 Pro).
+- **Scope:** High-Level Epic Management, Architecture Sign-offs, Cross-Module Integration Reviews.
+- **Execution Rule:** Evaluates system-wide rules (`api_specification.yaml`, `AGENTS.md`). It reviews all generated Pull Requests *before* human intervention to ensure no predatory compound interest code loops have leaked into the logic.
 
-### Step 2: Implement via Hermetic Changes
-- Separate your core algorithmic logic from the target platform adapters.
-- Ensure all logic alterations pass the validation routines inside `core/tests/test_engines.py`.
+### 🧭 Layer 2: The Contextual Story Layer (Scout)
+- **Target Models:** Reasonably Smart, Cost-Efficient Models (e.g., GPT-4o-mini, Claude 3.5 Haiku, Gemini Flash).
+- **Scope:** Feature Extraction, Component Design, Translating Epics into clean, isolated `.md` step-by-step developer tasks.
+- **Execution Rule:** Constrained to a single module directory (e.g., `core/engines/`). It creates the mock files and defines the local test boundary assertions.
 
-### Step 3: Run the Local Verification Gate
-Execute the local test suite using the pipeline command:
-```bash
-pytest core/
-```
-Your execution state must display explicit `PASS` or `FAIL` output markers with transparent terminal logs. Never commit code that breaks the existing validation suite.
+### 🔧 Layer 3: The Efficient Execution Layer (Grunt Worker)
+- **Target Models:** Ultra-Fast, Light-Compute Engines (e.g., GitHub Copilot Fast-Inline Code Gen, local small models).
+- **Scope:** Writing code text, populating arrays, building basic `Decimal` mapping converters, generating test boilerplates.
+- **Execution Rule:** Restricted strictly to single-file buffers. It has no visibility into the wider architecture map, preventing token bloat and optimizing raw, fast execution speed.
 
-## 🚦 Harness Routing Index
-No matter what engineering interface is driving your session, you must locate your specific environment hook configuration file below to ensure your runtime parameters match the GOBP environment:
-- **Claude Code Engine:** Reads `.github/copilot-instructions.md` and uses tracked exit hooks.
-- **Antigravity / Cursor Agents:** References `.cursor/hooks.json` or `.agents/hooks.json`.
-- **Custom Autonomous Frameworks:** Fallback strictly onto this `AGENTS.md` file as your baseline execution prompt context.
+## 🚀 The Self-Evolution Progress Workflow
+Before a human engineer jumps into any branch or PR loop, the repo must auto-advance through this execution ladder:
+
+1. **Epic Intake:** Layer 1 ingests the global issue and appends an execution note to `docs/roadmap/`.
+2. **Story Slicing:** Layer 2 breaks the roadmap note into specific atomic coding briefs and passes them to temporary branch worktrees.
+3. **Grunt Typing:** Layer 3 is activated inside the file tree to write line-by-line implementations and local validations.
+4. **Autonomous Review:** Layer 1 crawls the final output, runs `pytest core/`, confirms simple-interest alignment, and tags the PR as `Ready for Human Merge`.
+
+
+                  ┌────────────────────────────────────────┐
+                  │        LAYER 1: THE ARCHITECT          │
+                  │   Frontier Model / Creative / Global   │
+                  │   Tracks Epics, Roadmap & Reviews PRs  │
+                  └───────────────────┬────────────────────┘
+                                      ▼
+                  ┌────────────────────────────────────────┐
+                  │         LAYER 2: THE SCOUT            │
+                  │  Mid-Tier Model / Contextual / Local   │
+                  │  Breaks Epics down to Isolated Stories │
+                  └───────────────────┬────────────────────┘
+                                      ▼
+                  ┌────────────────────────────────────────┐
+                  │      LAYER 3: THE GRUNT WORKER         │
+                  │  Efficient Model / Single-File Inline  │
+                  │  Generates Diffs, Docs, Specs & Tests  │
+                  └────────────────────────────────────────┘
